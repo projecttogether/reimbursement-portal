@@ -30,4 +30,4 @@ def paragraphs(text):
             items.append(("h3", block[2:].strip()))
         else:
             items.append(("p", block))
-    return format_html_join("", "<{0}>{1}</{0}>", items) if items else format_html("")
+    return format_html_join("", "<{0}>{1}</{0}>", items)

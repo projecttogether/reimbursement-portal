@@ -6,6 +6,7 @@ import pypdfium2 as pdfium
 import pytest
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
+from pypdf.actions import JavaScript
 from pypdf.generic import ArrayObject, DictionaryObject, FloatObject, NameObject, TextStringObject
 
 from portal.file_worker import DocumentError, build_pdf, validate_file
@@ -55,7 +56,7 @@ def test_encrypted_and_active_pdfs_rejected(tmp_path):
         validate_file(source, tmp_path, "receipt")
     writer = PdfWriter()
     writer.add_blank_page(595, 842)
-    writer.add_js("app.alert('test')")
+    writer.add_open_action(JavaScript("app.alert('test')"))
     writer.write(source)
     with pytest.raises(DocumentError, match="pdf_active_content"):
         validate_file(source, tmp_path, "receipt")

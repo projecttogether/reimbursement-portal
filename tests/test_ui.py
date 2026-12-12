@@ -6,6 +6,10 @@ def render(source, **context):
     return Template("{% load ui %}" + source).render(Context(context))
 
 
+def test_blank_privacy_notice_renders_no_paragraphs():
+    assert render("{% load portal_text %}{{ text|paragraphs }}", text=" \n\n ") == ""
+
+
 def test_component_passes_variables_classes_and_attributes():
     html = render(
         '{% component "button" variant="outline" class="w-full" type="submit" '
